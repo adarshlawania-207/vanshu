@@ -8,6 +8,7 @@ Pure static HTML, CSS, and JavaScript — no build step, no dependencies. Open `
 
 The story is revealed one chapter at a time instead of all at once:
 
+0. **The opening** — a gold heart draws itself in candlelight, fills with warm light, beats twice, and dissolves into *"for Vanshu — with all my heart"*. Tap **skip** to go straight in.
 1. **The wax seal** — break the `A✦V` seal to begin, with a live countdown to 2027.
 2. **The shift** — two lines: *"I used to wait for midnight. Now I just wait for you."*
 3. **Three things I never say** — tap each star to uncover three short feelings; the next button unlocks once all three are found.
