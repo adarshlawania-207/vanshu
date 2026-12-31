@@ -19,6 +19,9 @@
   const starsNext = document.getElementById('starsNext');
   const foldedNote = document.getElementById('foldedNote');
   const noteNext = document.getElementById('noteNext');
+  const memoryCard = document.getElementById('memoryCard');
+  const memoryLine = document.getElementById('memoryLine');
+  const memoryNext = document.getElementById('memoryNext');
   const dodgeText = document.getElementById('dodgeText');
   const askAgain = document.getElementById('askAgain');
   const sayYes = document.getElementById('sayYes');
@@ -202,7 +205,7 @@
     });
 
     fwCtx.clearRect(0, 0, W, H);
-    if (current === 6 && !reducedMotion && now - lastAutoBurst > 2100) {
+    if (current === 7 && !reducedMotion && now - lastAutoBurst > 2100) {
       lastAutoBurst = now;
       burst(W * (0.22 + Math.random() * 0.56), H * (0.18 + Math.random() * 0.34));
     }
@@ -278,7 +281,7 @@
     scenes.forEach((scene, i) => scene.classList.toggle('is-active', i === index));
     updateProgress();
 
-    if (index === 6) {
+    if (index === 7) {
       finaleChord();
       lastAutoBurst = performance.now() - 1900;
       burst(W * 0.28, H * 0.3);
@@ -319,9 +322,23 @@
   foldedNote.addEventListener('click', () => {
     if (foldedNote.classList.toggle('is-open')) {
       noteNext.hidden = false;
+      noteNext.classList.add('fade-in');
       chime(3);
       floatSparks(foldedNote, 5);
       foldedNote.setAttribute('aria-label', 'Letter unfolded');
+    }
+  });
+
+  /* ---------- 04 · December 24 keepsake ---------- */
+  memoryCard.addEventListener('click', () => {
+    if (memoryCard.classList.toggle('is-revealed')) {
+      memoryLine.hidden = false;
+      memoryNext.hidden = false;
+      memoryLine.classList.add('fade-in');
+      memoryNext.classList.add('fade-in');
+      chime(4);
+      floatSparks(memoryCard, 9);
+      memoryCard.setAttribute('aria-label', 'December 24 photograph revealed');
     }
   });
 
@@ -407,6 +424,13 @@
     foldedNote.classList.remove('is-open');
     foldedNote.setAttribute('aria-label', 'Unfold the letter');
     noteNext.hidden = true;
+    noteNext.classList.remove('fade-in');
+    memoryCard.classList.remove('is-revealed');
+    memoryCard.setAttribute('aria-label', 'Turn over the December 24 photograph');
+    memoryLine.hidden = true;
+    memoryLine.classList.remove('fade-in');
+    memoryNext.hidden = true;
+    memoryNext.classList.remove('fade-in');
     dodgeText.textContent = '';
     dodgeText.classList.remove('is-visible');
     dodgeIndex = 0;
