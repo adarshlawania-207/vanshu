@@ -12,17 +12,15 @@ The story is revealed one chapter at a time instead of all at once:
 2. **The shift** — two lines: *"I used to wait for midnight. Now I just wait for you."*
 3. **Three things I never say** — tap each star to uncover three short feelings; the next button unlocks once all three are found.
 4. **A folded note** — flip a wax-sealed letter to read a tiny confession about 2027.
-5. **24 December** — tap a taped Polaroid to reveal a photo from the December 24 outing and the line *"Too amazing to forget."*
-6. **The question** — "All of 2027?", with a playful dodging "Ask me again" button.
-7. **The midnight gate** — a live countdown to midnight; the last secret opens on its own when the year turns (with an option to peek early).
-8. **The finale** — "Vanshu, my love", three lines signed by Adarsh, warm fireworks, chimes, and a "Make a wish" button.
+5. **The question** — "All of 2027?", with a playful dodging "Ask me again" button.
+6. **The midnight gate** — a live countdown to midnight; the last secret opens on its own when the year turns (with an option to peek early).
+7. **The finale** — "Vanshu, my love", three lines signed by Adarsh, warm fireworks, chimes, and a "Make a wish" button.
 
 ## Files
 
-- `index.html` — the chapters and page structure
+- `index.html` — the seven chapters and page structure
 - `styles.css` — visual design, animations, responsive layout
 - `script.js` — scene navigation, interactive secrets, countdown, starfield, fireworks, and Web Audio chimes
-- `assets/dec-24.jpg` — the December 24 photograph
 
 ## Run locally
 
