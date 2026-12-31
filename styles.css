@@ -467,6 +467,64 @@ em {
   transition: opacity .35s;
 }
 .dodge.is-visible { opacity: 1; }
+
+/* ---------- 04 · Two rings that find each other ---------- */
+.bond {
+  width: min(56vw, 200px);
+  margin: 0 auto clamp(14px, 2.4vh, 24px);
+}
+.bond__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bond__ring {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.bond__ring--a { stroke: var(--gold-hi); filter: drop-shadow(0 0 6px rgba(233, 196, 140, .55)); }
+.bond__ring--b { stroke: var(--blush); filter: drop-shadow(0 0 6px rgba(231, 160, 160, .5)); }
+.scene[data-scene="4"].is-active .bond__ring--a { animation: bondDraw 1.7s var(--ease) .15s forwards; }
+.scene[data-scene="4"].is-active .bond__ring--b { animation: bondDraw 1.7s var(--ease) .45s forwards; }
+@keyframes bondDraw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+.bond__spark {
+  fill: var(--gold-hi);
+  transform-origin: 90px 42px;
+  opacity: 0;
+  filter: drop-shadow(0 0 7px rgba(250, 227, 188, .85));
+}
+.scene[data-scene="4"].is-active .bond__spark {
+  animation: bondSpark 1.5s var(--ease) 1.85s forwards, bondPulse 2.6s ease-in-out 3.35s infinite;
+}
+@keyframes bondSpark {
+  0%   { opacity: 0; transform: scale(.2) rotate(-40deg); }
+  60%  { opacity: 1; transform: scale(1.15) rotate(0deg); }
+  100% { opacity: .95; transform: scale(1) rotate(8deg); }
+}
+@keyframes bondPulse {
+  0%, 100% { opacity: .85; transform: scale(1) rotate(8deg); }
+  50%      { opacity: 1; transform: scale(1.18) rotate(8deg); }
+}
+
+.btn--heart { position: relative; isolation: isolate; }
+.btn--heart::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, rgba(250, 227, 188, .55), transparent 70%);
+  filter: blur(10px);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: heartGlow 3s ease-in-out 1.2s infinite;
+}
+@keyframes heartGlow {
+  0%, 100% { opacity: 0; transform: scale(.96); }
+  50%      { opacity: .8; transform: scale(1.06); }
+}
 .wish-note {
   min-height: 22px;
   margin: 20px 0 0;
@@ -800,6 +858,35 @@ em {
   animation: shimmer 7s linear infinite;
 }
 .scene--finale .display em { background: none; -webkit-text-fill-color: transparent; }
+
+/* ---------- 06 · Finale reveal & falling sparkles ---------- */
+.display--finale { transform-origin: center; }
+.scene--finale.is-active .display--finale {
+  animation: shimmer 7s linear infinite, finaleBloom 1.8s var(--ease) .35s both;
+}
+@keyframes finaleBloom {
+  0%   { opacity: 0; transform: scale(.86); letter-spacing: .06em; filter: blur(10px); }
+  55%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); letter-spacing: normal; filter: blur(0); }
+}
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.confetti__bit {
+  position: absolute;
+  top: -8vh;
+  will-change: transform, opacity;
+  animation: confettiFall var(--dur, 7s) linear var(--delay, 0s) forwards;
+}
+@keyframes confettiFall {
+  0%   { opacity: 0; transform: translate3d(0, -10vh, 0) rotate(0deg) scale(.8); }
+  8%   { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(var(--drift, 0px), 112vh, 0) rotate(var(--spin, 240deg)) scale(1); }
+}
 .vow {
   margin: clamp(34px, 6vh, 52px) auto 0;
   max-width: 420px;
@@ -869,4 +956,10 @@ em {
   .intro, .intro * { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
   .intro__line, .intro__sub, .intro__mono { opacity: 1; }
   .intro__glow { opacity: .7; }
+  .scene[data-scene="4"].is-active .bond__ring--a,
+  .scene[data-scene="4"].is-active .bond__ring--b { animation: none; stroke-dashoffset: 0; }
+  .scene[data-scene="4"].is-active .bond__spark { animation: none; opacity: .95; transform: none; }
+  .btn--heart::after { animation: none; opacity: .4; }
+  .scene--finale.is-active .display--finale { animation: none; }
+  .confetti { display: none; }
 }

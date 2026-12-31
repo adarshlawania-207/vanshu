@@ -159,12 +159,19 @@
     <!-- 04 · THE QUESTION -->
     <section class="scene" data-scene="4" aria-label="Chapter four">
       <div class="scene__inner">
+        <div class="bond" aria-hidden="true">
+          <svg class="bond__svg" viewBox="0 0 180 84">
+            <circle class="bond__ring bond__ring--a" pathLength="1" cx="66" cy="42" r="28" />
+            <circle class="bond__ring bond__ring--b" pathLength="1" cx="114" cy="42" r="28" />
+            <path class="bond__spark" d="M90 30 l3.2 8.2 8.2 3.2 -8.2 3.2 -3.2 8.2 -3.2 -8.2 -8.2 -3.2 8.2 -3.2 z" />
+          </svg>
+        </div>
         <p class="eyebrow reveal" style="--d:.05s">04 &nbsp;/&nbsp; 05</p>
-        <h2 class="display display--sm reveal" style="--d:.2s">Vanshika,</h2>
+        <h2 class="display display--sm reveal" style="--d:.38s">Vanshika,</h2>
         <p class="echo reveal" style="--d:.5s">All of 2027<br /><em>with me?</em></p>
         <p class="dodge reveal" style="--d:.7s" id="dodgeText" aria-live="polite"></p>
         <div class="btn-row reveal" style="--d:.8s">
-          <button class="btn btn--warm" id="sayYes" type="button">Yes. Always <span>🤍</span></button>
+          <button class="btn btn--warm btn--heart" id="sayYes" type="button">Yes. Always <span>🤍</span></button>
           <button class="btn btn--quiet" id="askAgain" type="button">ask me again</button>
         </div>
       </div>
@@ -188,9 +195,10 @@
 
     <!-- 06 · THE FINALE -->
     <section class="scene scene--finale" data-scene="6" aria-label="Happy New Year">
+      <div class="confetti" id="finaleConfetti" aria-hidden="true"></div>
       <div class="scene__inner">
         <p class="eyebrow reveal" style="--d:.05s">HAPPY NEW YEAR &nbsp;✦&nbsp; 2027</p>
-        <h2 class="display reveal" style="--d:.2s">Vanshu,<br /><em>my love</em>.</h2>
+        <h2 class="display display--finale reveal" style="--d:.28s">Vanshu,<br /><em>my love</em>.</h2>
 
         <div class="vow reveal" style="--d:.5s">
           <p>2026 gave me you.</p>

@@ -299,6 +299,70 @@
     }
   }
 
+  /* ---------- Heart-shaped firework ---------- */
+  function heartPoint(t) {
+    // classic parametric heart, normalised to roughly -1..1
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+    return { x: x / 16, y: y / 17 };
+  }
+
+  function burstHeart(x, y, scale = 1) {
+    if (reducedMotion) return;
+    const rounds = [
+      { spread: 6.4, alpha: .95, size: 1.7, color: '#fae3bc' },
+      { spread: 4.2, alpha: .8, size: 1.3, color: '#e7a0a0' },
+      { spread: 2.4, alpha: .55, size: 1.0, color: '#e9c48c' }
+    ];
+    rounds.forEach((round, r) => {
+      const count = 54;
+      for (let i = 0; i < count; i++) {
+        const t = (Math.PI * 2 * i) / count;
+        const p = heartPoint(t);
+        const speed = round.spread * scale;
+        particles.push({
+          x: x + (Math.random() - 0.5) * 4,
+          y: y + 26 * scale + (Math.random() - 0.5) * 4,
+          px: x, py: y + 26 * scale,
+          vx: p.x * speed * (0.94 + Math.random() * 0.12),
+          vy: p.y * speed * (0.94 + Math.random() * 0.12),
+          alpha: round.alpha,
+          decay: 0.0052 + r * 0.0014 + Math.random() * 0.0022,
+          size: round.size + Math.random() * 0.45,
+          color: round.color
+        });
+      }
+    });
+    if (particles.length > 700) particles.splice(0, particles.length - 700);
+  }
+
+  /* ---------- Falling golden sparkles ---------- */
+  const confetti = document.getElementById('finaleConfetti');
+  const confettiGlyphs = ['✦', '✧', '🤍', '♥', '·'];
+
+  function rainSparkles() {
+    if (!confetti || reducedMotion) return;
+    confetti.innerHTML = '';
+    const total = window.innerWidth < 560 ? 26 : 42;
+    for (let i = 0; i < total; i++) {
+      const bit = document.createElement('span');
+      bit.className = 'confetti__bit';
+      const glyph = confettiGlyphs[i % confettiGlyphs.length];
+      bit.textContent = glyph;
+      bit.style.left = `${Math.random() * 100}%`;
+      bit.style.fontSize = glyph === '·' ? '9px' : `${9 + Math.random() * 15}px`;
+      bit.style.color = glyph === '🤍' ? '#f7f0e6' : (Math.random() > 0.5 ? '#fae3bc' : '#e7a0a0');
+      bit.style.textShadow = '0 0 10px rgba(233, 196, 140, .55)';
+      bit.style.setProperty('--dur', `${5.5 + Math.random() * 5}s`);
+      bit.style.setProperty('--delay', `${Math.random() * 3.6}s`);
+      bit.style.setProperty('--drift', `${(Math.random() - 0.5) * 160}px`);
+      bit.style.setProperty('--spin', `${(Math.random() > 0.5 ? 1 : -1) * (120 + Math.random() * 300)}deg`);
+      confetti.appendChild(bit);
+    }
+    // clean back to empty once the last sparkle has landed
+    setTimeout(() => { if (current !== 6) confetti.innerHTML = ''; }, 12000);
+  }
+
   /* ---------- Navigation ---------- */
   const dots = scenes.map((_, i) => {
     const dot = document.createElement('button');
@@ -325,12 +389,18 @@
     scenes.forEach((scene, i) => scene.classList.toggle('is-active', i === index));
     updateProgress();
 
-    if (index === 6) {
+    if (index === 4) {
+      // two rings finding each other — a soft, paired chime
+      chime(4);
+      setTimeout(() => chime(6), 380);
+    } else if (index === 6) {
       finaleChord();
       lastAutoBurst = performance.now() - 1900;
+      rainSparkles();
       burst(W * 0.28, H * 0.3);
       setTimeout(() => burst(W * 0.72, H * 0.28), 340);
       setTimeout(() => burst(W * 0.5, H * 0.2), 720);
+      setTimeout(() => burstHeart(W * 0.5, H * 0.24, Math.min(1.15, W / 560)), 420);
     } else {
       chime(index);
     }
@@ -390,7 +460,10 @@
   sayYes.addEventListener('click', (e) => {
     floatSparks(e.currentTarget, 14);
     chime(4);
-    setTimeout(() => goTo(5), 400);
+    setTimeout(() => chime(6), 220);
+    const rect = e.currentTarget.getBoundingClientRect();
+    burstHeart(rect.left + rect.width / 2, rect.top + rect.height / 2, 0.62);
+    setTimeout(() => goTo(5), 620);
   });
 
   /* ---------- 05 · Midnight gate ---------- */
@@ -459,6 +532,7 @@
     dodgeIndex = 0;
     wishNote.textContent = '';
     particles = [];
+    if (confetti) confetti.innerHTML = '';
     goTo(0);
   });
 })();
