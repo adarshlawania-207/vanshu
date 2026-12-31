@@ -70,6 +70,17 @@
     first.classList.add('is-active');
   }
 
+  /* golden threads drifting through the opening */
+  const threads = document.getElementById('threads');
+  if (threads) {
+    Array.from(threads.children).forEach((thread, i) => {
+      thread.style.left = `${8 + i * 13.5 + Math.random() * 6}%`;
+      thread.style.setProperty('--dur', `${7.5 + Math.random() * 5}s`);
+      thread.style.setProperty('--delay', `${Math.random() * 4}s`);
+      thread.style.setProperty('--drift', `${(Math.random() - 0.5) * 90}px`);
+    });
+  }
+
   if (intro) {
     const introDuration = reducedMotion ? 1000 : 4200;
     setTimeout(() => scatterIntroSparks(12), reducedMotion ? 300 : 1950);
@@ -389,7 +400,12 @@
     scenes.forEach((scene, i) => scene.classList.toggle('is-active', i === index));
     updateProgress();
 
-    if (index === 4) {
+    if (index === 1) {
+      // the clock stills for her
+      chime(1);
+      setTimeout(() => chime(3), 520);
+      setTimeout(() => chime(5), 1080);
+    } else if (index === 4) {
       // two rings finding each other — a soft, paired chime
       chime(4);
       setTimeout(() => chime(6), 380);
@@ -425,9 +441,13 @@
       chime(found.size + 1);
       floatSparks(row, 3);
       starCounter.textContent = `${found.size} / 3`;
+      starCounter.classList.remove('is-bumped');
+      void starCounter.offsetWidth;
+      starCounter.classList.add('is-bumped');
       if (found.size === 3) {
         starsNext.disabled = false;
         setTimeout(() => chime(5), 260);
+        setTimeout(() => chime(4), 620);
       }
     });
   });
@@ -487,7 +507,19 @@
       gateBox.classList.add('is-unlocked');
       openMidnight.disabled = false;
       openEarly.hidden = true;
-      if (!wasUnlocked && current === 5) setTimeout(() => goTo(6), 500);
+      if (!wasUnlocked) {
+        // midnight has turned — let the ripple run and a heart bloom once
+        const gp = document.querySelector('.gate-pulse');
+        if (gp) {
+          gp.classList.add('is-awake');
+          gp.querySelectorAll('i').forEach((ring) => {
+            ring.style.animationIterationCount = '1';
+            ring.style.animationDelay = `${Array.from(gp.children).indexOf(ring) * 0.32}s`;
+          });
+        }
+        burstHeart(W * 0.5, H * 0.3, Math.min(1.1, W / 560));
+        if (current === 5) setTimeout(() => goTo(6), 800);
+      }
       return;
     }
 
