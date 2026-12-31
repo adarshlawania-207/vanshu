@@ -56,7 +56,7 @@
     <!-- 01 · THE SHIFT -->
     <section class="scene" data-scene="1" aria-label="Chapter one">
       <div class="scene__inner">
-        <p class="eyebrow reveal" style="--d:.05s">01 &nbsp;/&nbsp; 05</p>
+        <p class="eyebrow reveal" style="--d:.05s">01 &nbsp;/&nbsp; 06</p>
         <h2 class="display display--sm reveal" style="--d:.2s">I used to wait<br />for <em>midnight</em>.</h2>
         <p class="echo reveal" style="--d:.55s">Now I just wait for you.</p>
         <button class="btn reveal" style="--d:.9s" data-next="2" type="button">go on <span>→</span></button>
@@ -66,7 +66,7 @@
     <!-- 02 · THREE LITTLE THINGS -->
     <section class="scene" data-scene="2" aria-label="Chapter two">
       <div class="scene__inner">
-        <p class="eyebrow reveal" style="--d:.05s">02 &nbsp;/&nbsp; 05</p>
+        <p class="eyebrow reveal" style="--d:.05s">02 &nbsp;/&nbsp; 06</p>
         <h2 class="display display--sm reveal" style="--d:.2s">Three things<br />I never <em>say</em>.</h2>
         <p class="soft reveal" style="--d:.4s">Touch a star.</p>
 
@@ -93,7 +93,7 @@
     <!-- 03 · THE NOTE -->
     <section class="scene" data-scene="3" aria-label="Chapter three">
       <div class="scene__inner">
-        <p class="eyebrow reveal" style="--d:.05s">03 &nbsp;/&nbsp; 05</p>
+        <p class="eyebrow reveal" style="--d:.05s">03 &nbsp;/&nbsp; 06</p>
         <h2 class="display display--sm reveal" style="--d:.2s">I have plans<br />for <em>2027</em>.</h2>
 
         <button class="note reveal" style="--d:.45s" id="foldedNote" type="button" aria-label="Unfold the letter">
@@ -107,14 +107,39 @@
           </span>
         </button>
 
-        <button class="btn reveal" style="--d:.7s" id="noteNext" data-next="4" type="button" hidden>one last question <span>→</span></button>
+        <button class="btn" data-next="4" type="button" id="noteNext" hidden>a memory <span>→</span></button>
       </div>
     </section>
 
-    <!-- 04 · THE QUESTION -->
-    <section class="scene" data-scene="4" aria-label="Chapter four">
+    <!-- 04 · 24 DECEMBER -->
+    <section class="scene" data-scene="4" aria-label="December 24 memory">
       <div class="scene__inner">
-        <p class="eyebrow reveal" style="--d:.05s">04 &nbsp;/&nbsp; 05</p>
+        <p class="eyebrow reveal" style="--d:.05s">04 &nbsp;/&nbsp; 06 &nbsp;·&nbsp; A DAY I KEEP REPLAYING</p>
+        <h2 class="display display--sm reveal" style="--d:.2s"><em>24 December.</em></h2>
+
+        <div class="memory reveal" style="--d:.45s">
+          <button class="polaroid" id="memoryCard" type="button" aria-label="Turn over the December 24 photograph">
+            <span class="polaroid__back">
+              <span class="polaroid__date">24 · 12</span>
+              <span class="polaroid__heart">♥</span>
+              <span class="polaroid__tap">tap to remember</span>
+            </span>
+            <span class="polaroid__front">
+              <img src="assets/dec-24.jpg" alt="Vanshika on December 24, smiling in a bright pink jacket with flower clips and heart glasses" />
+              <span class="polaroid__caption">pink, flowers, and you 🤍</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="echo echo--memory" id="memoryLine" hidden>Too amazing to forget.</p>
+        <button class="btn" id="memoryNext" data-next="5" type="button" hidden>one last question <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- 05 · THE QUESTION -->
+    <section class="scene" data-scene="5" aria-label="Chapter five">
+      <div class="scene__inner">
+        <p class="eyebrow reveal" style="--d:.05s">05 &nbsp;/&nbsp; 06</p>
         <h2 class="display display--sm reveal" style="--d:.2s">Vanshika,</h2>
         <p class="echo reveal" style="--d:.5s">All of 2027<br /><em>with me?</em></p>
         <p class="dodge reveal" style="--d:.7s" id="dodgeText" aria-live="polite"></p>
@@ -125,10 +150,10 @@
       </div>
     </section>
 
-    <!-- 05 · MIDNIGHT GATE -->
-    <section class="scene" data-scene="5" aria-label="Chapter five">
+    <!-- 06 · MIDNIGHT GATE -->
+    <section class="scene" data-scene="6" aria-label="Chapter six">
       <div class="scene__inner">
-        <p class="eyebrow reveal" style="--d:.05s">05 &nbsp;/&nbsp; 05</p>
+        <p class="eyebrow reveal" style="--d:.05s">06 &nbsp;/&nbsp; 06</p>
         <h2 class="display display--sm reveal" style="--d:.2s">One last thing<br />waits for <em>midnight</em>.</h2>
 
         <div class="gate reveal" style="--d:.45s" id="gateBox">
@@ -141,8 +166,8 @@
       </div>
     </section>
 
-    <!-- 06 · THE FINALE -->
-    <section class="scene scene--finale" data-scene="6" aria-label="Happy New Year">
+    <!-- 07 · THE FINALE -->
+    <section class="scene scene--finale" data-scene="7" aria-label="Happy New Year">
       <div class="scene__inner">
         <p class="eyebrow reveal" style="--d:.05s">HAPPY NEW YEAR &nbsp;✦&nbsp; 2027</p>
         <h2 class="display reveal" style="--d:.2s">Vanshu,<br /><em>my love</em>.</h2>
