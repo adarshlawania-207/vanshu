@@ -3,36 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#070914" />
+  <meta name="theme-color" content="#080d1a" />
   <title>For Vanshu ✦ From Adarsh</title>
-  <meta name="description" content="A little midnight secret, made by Adarsh for Vanshika." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070914'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23f3d29b' font-family='Georgia'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="A midnight secret, made by Adarsh for Vanshika." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080d1a'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23e9c48c' font-family='Georgia'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="glow glow--rose" aria-hidden="true"></div>
-  <div class="glow glow--gold" aria-hidden="true"></div>
+  <div class="candle" aria-hidden="true"></div>
+  <div class="dusk" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <canvas id="fireworks" aria-hidden="true"></canvas>
   <div id="floaters" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="brand">
-      <span class="brand__seal">A<span class="brand__heart">♥</span>V</span>
-      <span class="brand__text">a little world for <em>Vanshu</em></span>
+      <span class="brand__mono">A<span>✦</span>V</span>
+      <span class="brand__label">for Vanshu</span>
     </div>
     <div class="topbar__right">
-      <div class="clock" id="clock" aria-live="off">
-        <span class="clock__dot"></span>
-        <span id="clockText">counting down…</span>
-      </div>
-      <button class="icon-btn" id="soundToggle" type="button" aria-label="Toggle chimes" title="Toggle chimes">
-        <span id="soundIcon">♫</span>
-      </button>
+      <div class="clock" id="clock"><i></i><span id="clockText">…</span></div>
+      <button class="icon-btn" id="soundToggle" type="button" aria-label="Toggle chimes" title="Toggle chimes"><span id="soundIcon">♫</span></button>
     </div>
   </header>
 
@@ -41,123 +36,91 @@
     <!-- 00 · THE SEAL -->
     <section class="scene is-active" data-scene="0" aria-label="An invitation">
       <div class="scene__inner">
-        <p class="eyebrow reveal" style="--d:.1s">A SMALL UNIVERSE · BUILT BY ADARSH</p>
-        <h1 class="hero-title reveal" style="--d:.25s">Before the clock<br />turns <em>twelve</em>…</h1>
-        <p class="lede reveal" style="--d:.4s">
-          I made you something, Vanshu. Not everything at once — that would spoil the surprise.
-          There's a little secret tucked inside every step, so open them slowly.
-        </p>
+        <p class="eyebrow reveal" style="--d:.1s">ADARSH &nbsp;✦&nbsp; VANSHIKA</p>
+        <h1 class="display reveal" style="--d:.25s">Before<br /><em>midnight</em>…</h1>
+        <p class="soft reveal" style="--d:.45s">I kept something for you.</p>
 
-        <div class="seal-wrap reveal" style="--d:.6s">
-          <button class="seal" id="breakSeal" type="button" aria-label="Break the seal and begin">
+        <div class="seal-wrap reveal" style="--d:.65s">
+          <button class="seal" id="breakSeal" type="button" aria-label="Break the wax seal">
             <span class="seal__ring"></span>
             <span class="seal__disc">
-              <span class="seal__monogram">A<span>✦</span>V</span>
-              <span class="seal__sub">sealed with love</span>
+              <span class="seal__mono">A<span>✦</span>V</span>
+              <span class="seal__mini">sealed</span>
             </span>
           </button>
-          <span class="seal__hint">tap to break the seal</span>
+          <span class="seal__hint">break the seal</span>
         </div>
-
-        <p class="footnote reveal" style="--d:.8s">psst… it's just you &amp; me in here 🤍</p>
       </div>
     </section>
 
-    <!-- 01 · THE QUIET TRUTH -->
+    <!-- 01 · THE SHIFT -->
     <section class="scene" data-scene="1" aria-label="Chapter one">
       <div class="scene__inner">
-        <p class="chapter reveal" style="--d:.05s">01 <span>/</span> 05 · THE QUIET TRUTH</p>
-        <h2 class="chapter-title reveal" style="--d:.15s">I used to think New Year's was about <em>fireworks</em>.</h2>
-        <div class="lines">
-          <p class="line reveal" style="--d:.3s">Big resolutions. Loud countdowns. A whole city pretending to start over.</p>
-          <p class="line reveal" style="--d:.45s">Then you happened, Vanshika.</p>
-          <p class="line reveal" style="--d:.6s">And I realised the best part of every year was never the midnight — it was simply having you in it.</p>
-        </div>
-        <blockquote class="quote reveal" style="--d:.78s">
-          <span class="quote__mark">“</span>
-          You didn't just enter my year. You became the reason I want all the ones after it.
-        </blockquote>
-        <button class="btn btn--primary reveal" style="--d:.95s" data-next="2" type="button">
-          Turn the page <span class="btn__arrow">→</span>
-        </button>
+        <p class="eyebrow reveal" style="--d:.05s">01 &nbsp;/&nbsp; 05</p>
+        <h2 class="display display--sm reveal" style="--d:.2s">I used to wait<br />for <em>midnight</em>.</h2>
+        <p class="echo reveal" style="--d:.55s">Now I just wait for you.</p>
+        <button class="btn reveal" style="--d:.9s" data-next="2" type="button">go on <span>→</span></button>
       </div>
     </section>
 
     <!-- 02 · THREE LITTLE THINGS -->
     <section class="scene" data-scene="2" aria-label="Chapter two">
       <div class="scene__inner">
-        <p class="chapter reveal" style="--d:.05s">02 <span>/</span> 05 · LITTLE THINGS I KEEP NOTICING</p>
-        <h2 class="chapter-title reveal" style="--d:.15s">There are <em>three</em> of them. Find all three.</h2>
-        <p class="line reveal" style="--d:.28s">Tap each star. I hid a tiny truth inside every one.</p>
+        <p class="eyebrow reveal" style="--d:.05s">02 &nbsp;/&nbsp; 05</p>
+        <h2 class="display display--sm reveal" style="--d:.2s">Three things<br />I never <em>say</em>.</h2>
+        <p class="soft reveal" style="--d:.4s">Touch a star.</p>
 
-        <div class="stars">
-          <button class="star-card reveal" style="--d:.4s" data-star="0" type="button">
-            <span class="star-card__icon">✦</span>
-            <span class="star-card__body">
-              <span class="star-card__label">Secret #01</span>
-              <span class="star-card__text">The way your laugh arrives a second before you do.</span>
-            </span>
+        <div class="whispers">
+          <button class="whisper reveal" style="--d:.55s" data-star="0" type="button">
+            <span class="whisper__dot">✦</span>
+            <span class="whisper__line">Your laugh, a second before you.</span>
           </button>
-          <button class="star-card reveal" style="--d:.52s" data-star="1" type="button">
-            <span class="star-card__icon">✦</span>
-            <span class="star-card__body">
-              <span class="star-card__label">Secret #02</span>
-              <span class="star-card__text">How you say "Adarsh" like it's the easiest, safest thing in the world.</span>
-            </span>
+          <button class="whisper reveal" style="--d:.68s" data-star="1" type="button">
+            <span class="whisper__dot">✦</span>
+            <span class="whisper__line">The way you say my name.</span>
           </button>
-          <button class="star-card reveal" style="--d:.64s" data-star="2" type="button">
-            <span class="star-card__icon">✦</span>
-            <span class="star-card__body">
-              <span class="star-card__label">Secret #03</span>
-              <span class="star-card__text">That even the most ordinary Tuesday turns into a favourite day when it's with you.</span>
-            </span>
+          <button class="whisper reveal" style="--d:.81s" data-star="2" type="button">
+            <span class="whisper__dot">✦</span>
+            <span class="whisper__line">Ordinary days, with you in them.</span>
           </button>
         </div>
 
-        <p class="counter reveal" style="--d:.75s" id="starCounter">0 of 3 secrets found</p>
-        <button class="btn btn--primary reveal" style="--d:.85s" id="starsNext" data-next="3" type="button" disabled>
-          I found all three <span class="btn__arrow">→</span>
-        </button>
+        <p class="count reveal" style="--d:.95s" id="starCounter">0 / 3</p>
+        <button class="btn reveal" style="--d:1s" id="starsNext" data-next="3" type="button" disabled>keep going <span>→</span></button>
       </div>
     </section>
 
-    <!-- 03 · THE UNFOLDING NOTE -->
+    <!-- 03 · THE NOTE -->
     <section class="scene" data-scene="3" aria-label="Chapter three">
       <div class="scene__inner">
-        <p class="chapter reveal" style="--d:.05s">03 <span>/</span> 05 · A TINY CONFESSION</p>
-        <h2 class="chapter-title reveal" style="--d:.15s">I have plans for <em>2027</em>.</h2>
-        <p class="line reveal" style="--d:.3s">I've been keeping one folded up for you. Unfold it?</p>
+        <p class="eyebrow reveal" style="--d:.05s">03 &nbsp;/&nbsp; 05</p>
+        <h2 class="display display--sm reveal" style="--d:.2s">I have plans<br />for <em>2027</em>.</h2>
 
-        <button class="note reveal" style="--d:.45s" id="foldedNote" type="button" aria-label="Unfold the note">
-          <span class="note__fold note__fold--top"></span>
+        <button class="note reveal" style="--d:.45s" id="foldedNote" type="button" aria-label="Unfold the letter">
           <span class="note__front">
             <span class="note__wax">♥</span>
-            <span class="note__to">to: Vanshu<br /><small>from: Adarsh</small></span>
-            <span class="note__tap">tap to unfold</span>
+            <span class="note__hint">unfold</span>
           </span>
           <span class="note__inside">
-            <span class="note__inside-text">Most of them<br /><em>have your name on them.</em></span>
-            <span class="note__inside-sub">all twelve months, if you'll have me 🤍</span>
+            <span class="note__inside-main">All of them<br /><em>have your name.</em></span>
+            <span class="note__inside-sub">if you'll have me</span>
           </span>
         </button>
 
-        <button class="btn btn--primary reveal" style="--d:.65s" id="noteNext" data-next="4" type="button" hidden>
-          One last thing… <span class="btn__arrow">→</span>
-        </button>
+        <button class="btn reveal" style="--d:.7s" id="noteNext" data-next="4" type="button" hidden>one last question <span>→</span></button>
       </div>
     </section>
 
     <!-- 04 · THE QUESTION -->
     <section class="scene" data-scene="4" aria-label="Chapter four">
       <div class="scene__inner">
-        <p class="chapter reveal" style="--d:.05s">04 <span>/</span> 05 · THE QUESTION</p>
-        <h2 class="chapter-title reveal" style="--d:.15s">Vanshika…</h2>
-        <p class="line reveal" style="--d:.3s">When the year turns tonight, will you let me be the one who makes your mornings a little softer and your nights a little warmer?</p>
-        <p class="question-big reveal" style="--d:.48s">All of 2027?</p>
-        <p class="dodge reveal" style="--d:.6s" id="dodgeText" aria-live="polite"></p>
-        <div class="btn-row reveal" style="--d:.7s">
-          <button class="btn btn--primary" id="sayYes" type="button">Yes, always <span>🤍</span></button>
-          <button class="btn btn--ghost" id="askAgain" type="button">Ask me again 😌</button>
+        <p class="eyebrow reveal" style="--d:.05s">04 &nbsp;/&nbsp; 05</p>
+        <h2 class="display display--sm reveal" style="--d:.2s">Vanshika,</h2>
+        <p class="echo reveal" style="--d:.5s">All of 2027<br /><em>with me?</em></p>
+        <p class="dodge reveal" style="--d:.7s" id="dodgeText" aria-live="polite"></p>
+        <div class="btn-row reveal" style="--d:.8s">
+          <button class="btn btn--warm" id="sayYes" type="button">Yes. Always <span>🤍</span></button>
+          <button class="btn btn--quiet" id="askAgain" type="button">ask me again</button>
         </div>
       </div>
     </section>
@@ -165,42 +128,34 @@
     <!-- 05 · MIDNIGHT GATE -->
     <section class="scene" data-scene="5" aria-label="Chapter five">
       <div class="scene__inner">
-        <p class="chapter reveal" style="--d:.05s">05 <span>/</span> 05 · THE LAST SECRET</p>
-        <h2 class="chapter-title reveal" style="--d:.15s">One last thing is waiting for <em>midnight</em>.</h2>
-        <p class="line reveal" style="--d:.3s">I wanted the very last wish to arrive at the exact second the year changes.</p>
+        <p class="eyebrow reveal" style="--d:.05s">05 &nbsp;/&nbsp; 05</p>
+        <h2 class="display display--sm reveal" style="--d:.2s">One last thing<br />waits for <em>midnight</em>.</h2>
 
-        <div class="midnight reveal" style="--d:.45s">
-          <div class="midnight__time" id="gateCountdown">00<span>:</span>00<span>:</span>00</div>
-          <p class="midnight__label" id="gateLabel">until our new year begins</p>
+        <div class="gate reveal" style="--d:.45s" id="gateBox">
+          <div class="gate__time" id="gateCountdown">00<span>:</span>00<span>:</span>00</div>
+          <p class="gate__label" id="gateLabel">until our year begins</p>
         </div>
 
-        <button class="btn btn--primary reveal" style="--d:.6s" id="openMidnight" type="button" disabled>
-          Open the wish ✦
-        </button>
-        <button class="link-btn reveal" style="--d:.72s" id="openEarly" type="button">
-          can't wait that long? open it now ✦
-        </button>
+        <button class="btn btn--warm reveal" style="--d:.65s" id="openMidnight" type="button" disabled>open the wish ✦</button>
+        <button class="link-btn reveal" style="--d:.8s" id="openEarly" type="button">I can't wait — open it now ✦</button>
       </div>
     </section>
 
     <!-- 06 · THE FINALE -->
     <section class="scene scene--finale" data-scene="6" aria-label="Happy New Year">
       <div class="scene__inner">
-        <p class="eyebrow reveal" style="--d:.05s">01 · 01 · 2027 &nbsp;✦&nbsp; OUR YEAR</p>
-        <h2 class="finale-title reveal" style="--d:.18s">Happy New Year,<br /><em>Vanshu</em></h2>
-        <p class="finale-sub reveal" style="--d:.35s">You are my favourite part of yesterday, today, and everything after.</p>
+        <p class="eyebrow reveal" style="--d:.05s">HAPPY NEW YEAR &nbsp;✦&nbsp; 2027</p>
+        <h2 class="display reveal" style="--d:.2s">Vanshu,<br /><em>my love</em>.</h2>
 
-        <article class="letter reveal" style="--d:.55s">
-          <p class="letter__hi">Dear Vanshu,</p>
-          <p>If 2026 gave me just one thing worth keeping, it would be you. The silly moments, the quiet ones, the conversations I replay when I can't sleep — you turned an ordinary year into my favourite one.</p>
-          <p>I don't need a grand promise for 2027. Just you beside me, and the chance to make you feel even half as loved as you make me feel.</p>
-          <p>Here's to new years, old feelings, and every little moment in between.</p>
-          <p class="letter__sign">Always yours,<br /><em>Adarsh</em> <span>🤍</span></p>
-        </article>
+        <div class="vow reveal" style="--d:.5s">
+          <p>2026 gave me you.</p>
+          <p>That was everything.</p>
+          <p class="vow__sign">— <em>Adarsh</em> 🤍</p>
+        </div>
 
         <div class="btn-row reveal" style="--d:.8s">
-          <button class="btn btn--primary" id="makeWish" type="button">Make a wish ✦</button>
-          <button class="btn btn--ghost" id="replay" type="button">Read it all again</button>
+          <button class="btn btn--warm" id="makeWish" type="button">make a wish ✦</button>
+          <button class="btn btn--quiet" id="replay" type="button">again</button>
         </div>
         <p class="wish-note" id="wishNote" aria-live="polite"></p>
       </div>
@@ -209,7 +164,7 @@
   </main>
 
   <nav class="progress" id="progress" aria-label="Story progress"></nav>
-  <footer class="credit">made with a whole lot of love by <em>Adarsh</em>, for <em>Vanshika</em></footer>
+  <footer class="credit">A <span>✦</span> V</footer>
 
   <script src="script.js"></script>
 </body>
