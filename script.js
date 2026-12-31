@@ -34,6 +34,53 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Opening · a heart drawn in candlelight ---------- */
+  const intro = document.getElementById('intro');
+  const introSkip = document.getElementById('introSkip');
+  const introSparks = document.getElementById('introSparks');
+  let introClosed = false;
+
+  function scatterIntroSparks(count = 14) {
+    if (!introSparks || reducedMotion) return;
+    const glyphs = ['✦', '🤍', '♥', '✧'];
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('span');
+      el.className = 'intro__spark';
+      el.textContent = glyphs[i % glyphs.length];
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+      const dist = 70 + Math.random() * 90;
+      el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+      el.style.setProperty('--dy', `${Math.sin(angle) * dist - 16}px`);
+      el.style.animationDelay = `${Math.random() * 0.35}s`;
+      el.style.fontSize = `${10 + Math.random() * 7}px`;
+      introSparks.appendChild(el);
+    }
+  }
+
+  function closeIntro(skipped) {
+    if (introClosed || !intro) return;
+    introClosed = true;
+    intro.classList.add('is-leaving');
+    setTimeout(() => { if (intro.parentNode) intro.remove(); }, 1150);
+
+    // Let the first scene play its opening reveal right as the curtain lifts
+    const first = scenes[0];
+    first.classList.remove('is-active');
+    void first.offsetWidth;
+    first.classList.add('is-active');
+  }
+
+  if (intro) {
+    const introDuration = reducedMotion ? 1000 : 4200;
+    setTimeout(() => scatterIntroSparks(12), reducedMotion ? 300 : 1950);
+    setTimeout(() => closeIntro(false), introDuration);
+    introSkip.addEventListener('click', () => closeIntro(true));
+    intro.addEventListener('click', (e) => {
+      if (e.target === intro || e.target.classList.contains('intro__stage')) closeIntro(true);
+    });
+  }
+
+
   /* ---------- Soft music-box chimes ---------- */
   const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
 
